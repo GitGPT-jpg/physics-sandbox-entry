@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Gravity Yard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #22303c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef3f6; }
+  #app { width: 1280px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 12px; }
+  header h1 { font-size: 22px; letter-spacing: 0.5px; }
+  header h1 span { color: #e8b93e; }
+  header p { font-size: 13px; color: #a9bcc9; }
+  #score-box { margin-left: auto; text-align: right; }
+  #score-box small { display: block; font-size: 11px; color: #a9bcc9; text-transform: uppercase; letter-spacing: 1px; }
+  #score { font-size: 26px; font-weight: 800; color: #e8b93e; }
+  #toolbar { display: flex; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; }
+  #toolbar button, .bar button { background: #31424f; color: #eef3f6; border: 1px solid #4a5f6d; border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  #toolbar button:hover, .bar button:hover { background: #3d5261; }
+  #toolbar button.active { background: #e8b93e; color: #22303c; border-color: #e8b93e; font-weight: 700; }
+  #toolbar button kbd { font-size: 11px; opacity: 0.6; margin-left: 4px; }
+  #tool-hint { padding: 0 12px 8px; font-size: 13px; color: #a9bcc9; min-height: 18px; }
+  #stage { display: flex; gap: 0; }
+  #game { display: block; width: 1280px; height: 720px; background: #7ec3ee; cursor: crosshair; }
+  #goals { list-style: none; position: absolute; top: 150px; left: 14px; width: 240px; background: rgba(20, 32, 42, 0.82); border-radius: 10px; padding: 10px 12px; }
+  #goals li { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; }
+  #goals li:last-child { border-bottom: none; }
+  #goals .tick { color: #e8b93e; font-weight: 800; }
+  #goals li.done .tick { color: #7ed07e; }
+  #goals strong { display: block; font-size: 13px; }
+  #goals small { color: #a9bcc9; font-size: 12px; }
+  #goals li.done strong { color: #7ed07e; }
+  #toast { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); background: #e8b93e; color: #22303c; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: opacity 0.3s; pointer-events: none; font-size: 15px; }
+  #toast.show { opacity: 1; }
+  #wrap { position: relative; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 13px; color: #a9bcc9; }
+  .bar label { display: flex; align-items: center; gap: 6px; }
+  .bar input[type="range"] { width: 120px; }
+  .bar .spacer { flex: 1; }
+  .bar button.preset { background: #3d5261; }
+  body.shot #tool-hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TUMBLEWORKS <span>· Gravity Yard</span></h1>
+    <p>Build it. Break it. Build it better.</p>
+    <div id="score-box"><small>Score</small><span id="score">0</span></div>
+  </header>
+  <div id="toolbar">
+    <button data-tool="grab">✋ Grab <kbd>1</kbd></button>
+    <button data-tool="ball">🔴 Ball <kbd>2</kbd></button>
+    <button data-tool="box">🧱 Box <kbd>3</kbd></button>
+    <button data-tool="plank">🪵 Plank <kbd>4</kbd></button>
+    <button data-tool="wheel">🛞 Wheel <kbd>5</kbd></button>
+    <button data-tool="spring">〰️ Spring <kbd>6</kbd></button>
+    <button data-tool="rope">🪢 Rope <kbd>7</kbd></button>
+    <button data-tool="pin">📌 Pin <kbd>8</kbd></button>
+    <button data-tool="blast">💥 Blast <kbd>9</kbd></button>
+    <button data-tool="erase">🧽 Erase <kbd>0</kbd></button>
+  </div>
+  <div id="tool-hint">Drag parts around</div>
+  <div id="wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <ul id="goals"></ul>
+    <div id="toast"></div>
+  </div>
+  <div class="bar">
+    <button id="tower-btn" class="preset">🏰 Tower</button>
+    <button id="bridge-btn" class="preset">🌉 Bridge</button>
+    <button id="car-btn" class="preset">🚗 Car</button>
+    <button id="reset-btn">↺ Fresh yard <kbd>R</kbd></button>
+    <button id="clear-btn">🗑 Clear <kbd>C</kbd></button>
+    <button id="pause-btn">⏸ Pause</button>
+    <label>Gravity <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"> <span id="gravity-val">1×</span></label>
+    <span class="spacer"></span>
+    <span>Keys 1–0 tools · Space pause · Drag planks, springs and ropes to aim them</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
